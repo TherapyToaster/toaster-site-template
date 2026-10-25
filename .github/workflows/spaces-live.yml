@@ -5,10 +5,16 @@ name: Twitter Spaces live status
 #   - spaces.userId in site.config.json (digits only)
 # API errors are logged. status.json is left unchanged, and the job still succeeds.
 
+# GitHub runs */5 schedules late or skips them when Actions is busy. In practice
+# public repos often see a run every 2 to 3 hours. For reliable checks, call
+# workflow_dispatch or repository_dispatch (type spaces-check) from an outside
+# cron service. See README.md.
 on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [spaces-check]
 
 concurrency:
   group: spaces-live
@@ -53,6 +59,9 @@ jobs:
 
   deploy:
     needs: check
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10

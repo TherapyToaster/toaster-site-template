@@ -4,40 +4,72 @@
   "type": "object",
   "additionalProperties": true,
   "properties": {
-    "lang": { "type": "string" },
-    "name": { "type": "string", "description": "Shown as the page title and wordmark." },
+    "lang": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Shown as the page title and wordmark."
+    },
     "nameLines": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "maxItems": 4,
       "description": "Stacked lines of the yellow wordmark. Leave this out to split name on spaces."
     },
-    "tagline": { "type": "string" },
-    "showExampleBanner": { "type": "boolean" },
+    "tagline": {
+      "type": "string"
+    },
+    "showExampleBanner": {
+      "type": "boolean"
+    },
     "avatar": {
       "type": "object",
       "properties": {
-        "src": { "type": "string", "description": "Relative path such as assets/me.jpg, or an https URL." },
-        "alt": { "type": "string" }
+        "src": {
+          "type": "string",
+          "description": "Relative path such as assets/me.jpg, or an https URL."
+        },
+        "alt": {
+          "type": "string"
+        }
       }
     },
     "hero": {
       "type": "object",
       "properties": {
-        "tape": { "type": "string" },
-        "url": { "type": "string", "description": "Leave blank to show hero.message in a dialog." },
-        "message": { "type": "string" }
+        "tape": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "Leave blank to show hero.message in a dialog."
+        },
+        "message": {
+          "type": "string"
+        }
       }
     },
     "nav": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["label", "href"],
+        "required": [
+          "label",
+          "href"
+        ],
         "properties": {
-          "label": { "type": "string" },
-          "href": { "type": "string" },
-          "current": { "type": "boolean" }
+          "label": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "current": {
+            "type": "boolean"
+          }
         }
       }
     },
@@ -46,24 +78,43 @@
       "description": "Display text you type yourself. These are not a live hit counter.",
       "items": {
         "type": "object",
-        "required": ["label", "value"],
+        "required": [
+          "label",
+          "value"
+        ],
         "properties": {
-          "label": { "type": "string" },
-          "value": { "type": "string" }
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
         }
       }
     },
-    "noticesTitle": { "type": "string" },
-    "noticesNote": { "type": "string" },
+    "noticesTitle": {
+      "type": "string"
+    },
+    "noticesNote": {
+      "type": "string"
+    },
     "notices": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "date": { "type": "string" },
-          "text": { "type": "string" },
-          "button": { "type": "string" },
-          "url": { "type": "string" }
+          "date": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "button": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
         }
       }
     },
@@ -71,51 +122,364 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["url"],
+        "required": [
+          "url"
+        ],
         "properties": {
           "network": {
             "type": "string",
             "description": "twitter, tiktok, instagram, kick, youtube, twitch, discord, github, facebook, website, or link."
           },
-          "label": { "type": "string" },
-          "handle": { "type": "string" },
-          "url": { "type": "string" }
+          "label": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
         }
       }
     },
     "twitter": {
       "type": "object",
       "properties": {
-        "handle": { "type": "string" },
-        "latestPostId": { "type": "string", "description": "Digits only, from twitter.com/name/status/123..." },
-        "profileUrl": { "type": "string" }
+        "handle": {
+          "type": "string"
+        },
+        "latestPostId": {
+          "type": "string",
+          "description": "Digits only, from twitter.com/name/status/123..."
+        },
+        "profileUrl": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "post",
+            "recent"
+          ],
+          "description": "post embeds latestPostId. recent lists posts from feedUrl."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Numeric user id for scripts/build-feed.js. Falls back to spaces.userId."
+        },
+        "feedUrl": {
+          "type": "string"
+        },
+        "maxPosts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
       }
     },
-    "latestTitle": { "type": "string" },
-    "latestNote": { "type": "string" },
-    "linksTitle": { "type": "string" },
-    "linksNote": { "type": "string" },
-    "links": { "$ref": "#/$defs/cards" },
-    "gamesTitle": { "type": "string" },
-    "gamesNote": { "type": "string" },
-    "games": { "$ref": "#/$defs/cards" },
-    "aboutTitle": { "type": "string" },
-    "about": { "type": "string" },
+    "latestTitle": {
+      "type": "string"
+    },
+    "latestNote": {
+      "type": "string"
+    },
+    "linksTitle": {
+      "type": "string"
+    },
+    "linksNote": {
+      "type": "string"
+    },
+    "links": {
+      "$ref": "#/$defs/cards"
+    },
+    "gamesTitle": {
+      "type": "string"
+    },
+    "gamesNote": {
+      "type": "string"
+    },
+    "games": {
+      "$ref": "#/$defs/cards"
+    },
+    "aboutTitle": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
     "spaces": {
       "type": "object",
       "properties": {
-        "enabled": { "type": "boolean" },
-        "userId": { "type": "string", "description": "Numeric Twitter user id. Leave blank to keep the checker turned off." },
-        "statusUrl": { "type": "string" },
-        "fallbackUrl": { "type": "string" },
-        "previewTitle": { "type": "string" }
+        "enabled": {
+          "type": "boolean"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Numeric Twitter user id. Leave blank to keep the checker turned off."
+        },
+        "statusUrl": {
+          "type": "string"
+        },
+        "fallbackUrl": {
+          "type": "string"
+        },
+        "previewTitle": {
+          "type": "string"
+        }
       }
     },
     "footer": {
       "type": "object",
       "properties": {
-        "showTemplateCredit": { "type": "boolean" },
-        "note": { "type": "string" }
+        "showTemplateCredit": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Choose-your-path hero cards. Set enabled to false to hide.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "gate": {
+          "type": "string",
+          "description": "Optional reveal-button label. Blank shows the cards right away."
+        },
+        "cards": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string"
+              },
+              "kicker": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "shopVideo": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string",
+          "description": "Short muted .mp4. Autoplays and loops."
+        },
+        "type": {
+          "type": "string"
+        },
+        "poster": {
+          "type": "string",
+          "description": "Still image. Shown before the video loads and to reduced-motion visitors."
+        },
+        "alt": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "galleryTitle": {
+      "type": "string"
+    },
+    "galleryNote": {
+      "type": "string"
+    },
+    "gallery": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "required": [
+          "src"
+        ],
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "full": {
+            "type": "string",
+            "description": "Optional larger image for the lightbox."
+          },
+          "alt": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tagWall": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "tip": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      }
+    },
+    "roadmap": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "done",
+                  "now",
+                  "next",
+                  "later"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "done": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "backToTop": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        },
+        "shortLabel": {
+          "type": "string"
+        },
+        "durationMs": {
+          "type": "number",
+          "minimum": 1500,
+          "maximum": 9000
+        },
+        "showAfterPx": {
+          "type": "number"
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "glitchBurst": {
+          "type": "boolean",
+          "description": "Occasional color-split burst on the wordmark. Off for reduced motion."
+        },
+        "glitchEverySeconds": {
+          "type": "number",
+          "minimum": 4
+        }
+      }
+    },
+    "viewCounter": {
+      "type": "object",
+      "description": "Off by default. Needs an outside counter service.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
       }
     }
   },
@@ -124,13 +488,44 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["title", "url"],
+        "required": [
+          "title",
+          "url"
+        ],
         "properties": {
-          "kicker": { "type": "string" },
-          "title": { "type": "string" },
-          "text": { "type": "string" },
-          "url": { "type": "string" },
-          "action": { "type": "string" }
+          "kicker": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "variant": {
+            "enum": [
+              "spotlight"
+            ],
+            "description": "Mint-card style: holo frame, badge, image, meta line."
+          },
+          "badge": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "imageAlt": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "string"
+          }
         }
       }
     }

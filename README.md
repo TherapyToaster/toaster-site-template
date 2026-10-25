@@ -6,7 +6,13 @@ A glitchy personal site in the style of [therapytoaster.com](https://www.therapy
 
 ![Mobile preview](docs/screenshot-mobile.png)
 
-The yellow bar in the screenshots is the live-Space preview (`?live=1`). On your site it stays hidden until you are actually live.
+<details><summary>Full page with every optional section turned on</summary>
+
+![Full page: path picker, notices, latest post, shop video, links, spotlight card, gallery, Tag Wall](docs/screenshot-features.png)
+
+</details>
+
+The yellow EXAMPLE strip and placeholder cards are demo content; replace them with yours. The yellow bar in the screenshots is the live-Space preview (`?live=1`). On your site it stays hidden until you are actually live.
 
 ## Use this template
 
@@ -28,11 +34,22 @@ Everything visitors see comes from [`site.config.json`](site.config.json). Text 
 | Red button | `hero.tape` is the label. `hero.url` is where it goes. Leave `url` blank and the button shows `hero.message`. |
 | Yellow link list | `nav`. `current: true` underlines the page you are on. |
 | Digit counters | `stats`. These are words you type. They are not a live hit counter. Delete the array to hide them. |
-| Notice board | `notices`. Newest date goes on top. A notice from the last 4 days gets a NEW mark. |
+| Notice board | `notices`. A real date (`"Oct 21, 2026"`) sorts newest first and gets a NEW mark for 4 days. A word instead of a date (`"Start here"`, `"Tip"`) keeps the notice in list order and never looks stale. The demo notices use words so they stay evergreen. |
 | Social row | `socials`. Icon names: `twitter`, `tiktok`, `instagram`, `kick`, `youtube`, `twitch`, `discord`, `github`, `facebook`, `website`. |
-| One embedded post | `twitter.latestPostId`. On Twitter, open the post and copy the long number at the end of the link (`twitter.com/name/status/1234567890123456789`). |
+| Latest from Twitter: one post | `twitter.mode: "post"` (the default) and `twitter.latestPostId`. On Twitter, open the post and copy the long number at the end of the link (`twitter.com/name/status/1234567890123456789`). |
+| Latest from Twitter: recent posts | `twitter.mode: "recent"`, `twitter.userId`, `twitter.maxPosts` (1–20). Reads `feed.json`, which the optional feed workflow writes. See [Recent posts feed](#recent-posts-feed). |
+| Choose your path hero | `paths`. `cards` is up to 6 cards (`icon`, `kicker`, `title`, `text`, `url`, `action`). `badge` is the yellow tag above the heading. `gate` is an optional reveal button label; leave it blank to show the cards right away. `paths.enabled: false` hides it. |
+| Shop video | `shopVideo`. `src` is a short muted `.mp4` that autoplays and loops; `poster` is the still image. Visitors with reduced motion get the poster only. Leave `src` blank to show just the poster, or set `enabled: false`. |
 | Book, shop, and other wide cards | `links` |
 | Games and extra pages | `games` |
+| Spotlight card (Mint-card style) | Add `"variant": "spotlight"` to any `links` or `games` item. Extra keys: `badge`, `image`, `imageAlt`, `meta`. A holo frame for the one thing you want to push. It is just a link card, so point it wherever you like. |
+| Gallery with lightbox | `gallery` is a list of `{ "src", "alt", "caption", "full" }`. `full` is an optional bigger image for the lightbox. Arrow keys flip through; Esc closes. `galleryTitle` and `galleryNote` set the heading. Empty the list to hide it. |
+| Tag Wall paint canvas | `tagWall`. Spray, fat marker, toast/Cybertruck stamps, glitch brush; yellow, red, cyan, white, chrome; Clear and Download PNG; double-click for a toast burst. Runs entirely in the visitor's browser. Nothing is uploaded or saved. `filename` names the download. `enabled: false` hides it. |
+| Roadmap page | `roadmap` drives [`roadmap.html`](roadmap.html). Each phase has `label`, `title`, `status` (`done`, `now`, `next`, `later`) and `items` (plain strings, or `{ "text", "done": true }`). The progress bar fills from ticked items. Link to it from `nav` with `"href": "roadmap.html"`. |
+| Starship back-to-top button | `backToTop`. A toaster boards a stainless Starship and flies up the side of the page while it scrolls to the top (`durationMs`, default 5000). `showAfterPx` is how far down the button appears. With reduced motion it jumps to the top with no animation. `enabled: false` removes it. |
+| Glitch burst | `effects.glitchBurst: true` adds a short red/cyan split on the wordmark every `effects.glitchEverySeconds` (minimum 4). Off by default. Color only, it never moves the text, and it stays off for reduced motion. |
+| View counter | `viewCounter`. **Off by default and needs an outside service** — GitHub Pages cannot count visits. Set `enabled: true` and `url` to a counter endpoint that returns JSON (for example `{ "count": 1234 }`; change `field` if the number has another name). The count is added to the digit row. Pick a privacy-friendly service you trust; the visitor's browser calls it on every page view. |
+| 404 page | [`404.html`](404.html). Self-contained, so it looks right at any broken path. Edit the text in the file. |
 | About paragraph | `about`. Leave it blank to hide the section. |
 | Footer note | `footer.note` |
 | Yellow EXAMPLE strip | Set `showExampleBanner` to `false` when the copy is yours. |
@@ -50,6 +67,19 @@ python3 -m http.server 8080
 Open `http://127.0.0.1:8080/`. Opening `index.html` as a file will not load the config.
 
 Add `?live=1` to preview the Twitter Spaces bar. `?live=0` forces it off.
+
+## Recent posts feed
+
+Leave `twitter.mode` as `"post"` and nothing changes: one embedded post from `twitter.latestPostId`.
+
+Set `twitter.mode` to `"recent"` to show a list of your latest posts instead. The page reads [`feed.json`](feed.json). That file is written by the optional workflow [`.github/workflows/twitter-feed.yml`](.github/workflows/twitter-feed.yml), which runs [`scripts/build-feed.js`](scripts/build-feed.js). It calls `GET https://api.x.com/2/users/:id/tweets` (replies and reposts left out) and commits `feed.json` when it changes.
+
+It uses the same secret as the Spaces bar:
+
+1. A bearer token from the [developer portal](https://developer.x.com/), saved as a repository secret named exactly `X_BEARER_TOKEN` (**Settings → Secrets and variables → Actions → New repository secret**). The token only lives in that secret. It is never written into the site, and visitors' browsers never see it. Do not paste it into any file.
+2. Your numeric user id in `twitter.userId` (or `spaces.userId`, which it falls back to). See below for how to look it up.
+
+Until both are set, the workflow logs that it is skipping and the list shows a short "no recent posts yet" note. API errors (rate limits included) leave the old `feed.json` in place. The workflow runs every 6 hours to stay within low API read limits, and you can run it by hand from **Actions → Twitter recent posts feed → Run workflow**. Check your API plan's monthly read limit before you run it more often.
 
 ## Twitter Spaces live bar
 
@@ -77,13 +107,24 @@ While you are live, the checker refreshes `status.json` and publishes the site a
 
 `spaces.enabled: false` turns the bar off in the browser even if `status.json` says live. `spaces.statusUrl` can point at another `status.json` if you host that file somewhere else. A same-repo `status.json` is the path the workflow updates. `spaces.fallbackUrl` is used when a live Space has no usable link.
 
-Scheduled workflows on GitHub can start a few minutes late when Actions is busy.
+### How often scheduled checks really run
+
+The workflow asks for every 5 minutes. **GitHub does not keep to that.** Scheduled workflows are best effort: on a free public repo, runs are delayed or dropped when Actions is busy, and in practice you often get one run every 2 to 3 hours. GitHub also pauses schedules in a repo with no activity for 60 days. So treat the cron line as a fallback, not a timer.
+
+If you want checks on time, trigger the workflow from an outside cron service (for example cron-job.org, a cloud scheduler, or a cron job on a machine you own). Both checker workflows accept:
+
+- **workflow_dispatch:** `POST https://api.github.com/repos/OWNER/REPO/actions/workflows/spaces-live.yml/dispatches` with body `{"ref":"main"}`
+- **repository_dispatch:** `POST https://api.github.com/repos/OWNER/REPO/dispatches` with body `{"event_type":"spaces-check"}` (or `"feed-refresh"` for the posts feed)
+
+Send the headers `Authorization: Bearer YOUR_GITHUB_TOKEN` and `Accept: application/vnd.github+json`. Use a fine-grained token limited to this one repository with **Actions: read and write** (workflow_dispatch) or **Contents: read and write** (repository_dispatch). Store it only in the cron service's secret settings. Every workflow has a `concurrency` group, so overlapping triggers queue up instead of racing, and a `timeout-minutes` cap so a stuck run cannot eat your minutes.
 
 ## Colors, type, and motion
 
 Colors live at the top of [`css/styles.css`](css/styles.css) as `--yellow`, `--cyan`, `--red`, and the rest. The display face is [Anton](https://fonts.google.com/specimen/Anton) and the counter face is [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono). Both are under the SIL Open Font License; the license files are in `assets/fonts/`.
 
-Glitch color is a static text shadow (cyan one way, red the other). The live dot and the red button use a slow pulse. Nothing shakes. If the visitor has **prefers-reduced-motion** turned on, those pulses stop.
+Glitch color is a static text shadow (cyan one way, red the other). The live dot and the red button use a slow pulse. Nothing shakes or jitters. If the visitor has **prefers-reduced-motion** turned on, those pulses stop, the Starship ride becomes an instant jump to the top, the shop video shows its poster, the glitch burst stays off, and the Tag Wall burst stamps toasts in place instead of flying them.
+
+The optional sections live in [`js/extras.js`](js/extras.js). Each reads its own config key and renders nothing when it is off.
 
 ## Remove the template credit
 
@@ -93,12 +134,12 @@ The footer line **Template by @TherapyToaster — therapytoaster.com** is there 
 
 - Paths are relative, so the same files work on a user site (`yourname.github.io`) and a project site (`yourname.github.io/repo`). Prefer `assets/me.jpg` over `/assets/me.jpg`. A leading slash points at the domain root, which skips the repository folder on a project site.
 - [`.nojekyll`](.nojekyll) is included so Pages serves the files as they are.
-- The Pages workflow copies the site into `_site` and deploys that. README, scripts, and workflow files are not part of the published site.
+- The Pages workflow copies the site into `_site` and deploys that. README, scripts, and workflow files are not part of the published site. `roadmap.html`, `404.html`, `status.json`, and `feed.json` are.
 - Publishing from the `main` branch folder `/` also works, because `index.html` is at the root. Use **GitHub Actions** as the source if you want the Spaces checker to update the live site on its own. A commit made by the checker with the built-in token does not start a separate branch rebuild.
 
-## If you change the checker
+## If you change the scripts
 
-The script is [`scripts/check-spaces.js`](scripts/check-spaces.js). It needs Node 18 or newer, which GitHub-hosted runners already have. From this folder:
+The checkers are [`scripts/check-spaces.js`](scripts/check-spaces.js) and [`scripts/build-feed.js`](scripts/build-feed.js). It needs Node 18 or newer, which GitHub-hosted runners already have. From this folder:
 
 ```bash
 node --test

@@ -3,7 +3,11 @@
   "_readme": "Replace every EXAMPLE value with your own. Delete list items you do not want. Set showExampleBanner to false when the site is yours. Full notes are in README.md.",
   "lang": "en",
   "name": "YOUR NAME HERE",
-  "nameLines": ["YOUR", "NAME", "HERE"],
+  "nameLines": [
+    "YOUR",
+    "NAME",
+    "HERE"
+  ],
   "tagline": "WELCOME TO YOUR SITE, WHATEVER THIS IS",
   "showExampleBanner": true,
   "avatar": {
@@ -15,50 +19,157 @@
     "url": "",
     "message": "EXAMPLE — this button is yours. Set hero.url to a shop, a game, a Space, or any other page."
   },
+  "paths": {
+    "enabled": true,
+    "badge": "Start here",
+    "title": "Choose your path",
+    "subtitle": "EXAMPLE — three cards that send visitors where they want to go. Edit paths.cards, or set paths.enabled to false.",
+    "gate": "",
+    "cards": [
+      {
+        "icon": "🎮",
+        "kicker": "Play",
+        "title": "Games",
+        "text": "Jump straight to the fun stuff.",
+        "url": "#games",
+        "action": "Play"
+      },
+      {
+        "icon": "🛒",
+        "kicker": "Shop",
+        "title": "Shop",
+        "text": "Merch, prints, or whatever you sell.",
+        "url": "#shop-video",
+        "action": "Browse"
+      },
+      {
+        "icon": "🎨",
+        "kicker": "Create",
+        "title": "Tag Wall",
+        "text": "Paint the wall and download your tag.",
+        "url": "#tag-wall",
+        "action": "Paint"
+      }
+    ]
+  },
   "nav": [
-    { "label": "Home", "href": "#top", "current": true },
-    { "label": "Links", "href": "#links" },
-    { "label": "Games", "href": "#games" },
-    { "label": "About", "href": "#about" },
-    { "label": "Example Shop", "href": "#links" },
-    { "label": "Latest Post", "href": "#latest" },
-    { "label": "Example Radio", "href": "#links" },
-    { "label": "Your Space", "href": "https://twitter.com/i/spaces" }
+    {
+      "label": "Home",
+      "href": "#top",
+      "current": true
+    },
+    {
+      "label": "Links",
+      "href": "#links"
+    },
+    {
+      "label": "Games",
+      "href": "#games"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Roadmap",
+      "href": "roadmap.html"
+    },
+    {
+      "label": "Example Shop",
+      "href": "#links"
+    },
+    {
+      "label": "Latest Post",
+      "href": "#latest"
+    },
+    {
+      "label": "Example Radio",
+      "href": "#links"
+    },
+    {
+      "label": "Your Space",
+      "href": "https://twitter.com/i/spaces"
+    }
   ],
   "stats": [
-    { "label": "THIS PAGE", "value": "000000" },
-    { "label": "SITE", "value": "000000" }
+    {
+      "label": "THIS PAGE",
+      "value": "000000"
+    },
+    {
+      "label": "SITE",
+      "value": "000000"
+    }
   ],
   "noticesTitle": "Notice",
   "noticesNote": "// important updates",
   "notices": [
     {
-      "date": "Oct 21, 2026",
-      "text": "EXAMPLE notice. Say what is new, then replace this when you have a real update.",
+      "date": "Start here",
+      "text": "EXAMPLE notice. Replace this with your news. Use a real date like \"Oct 21, 2026\" to sort newest first and get a NEW mark for 4 days; words like \"Start here\" stay put and never go stale.",
       "button": "Example link",
       "url": "https://example.com"
     },
     {
-      "date": "Oct 1, 2026",
-      "text": "EXAMPLE older note. Notices sort with the newest date on top.",
+      "date": "Tip",
+      "text": "EXAMPLE tip. Every section below is optional. Turn one off in site.config.json and it disappears.",
       "button": "",
       "url": ""
     }
   ],
   "socials": [
-    { "network": "twitter", "label": "Twitter", "handle": "@yourname", "url": "https://twitter.com/yourname" },
-    { "network": "tiktok", "label": "TikTok", "handle": "@yourname", "url": "https://www.tiktok.com/@yourname" },
-    { "network": "instagram", "label": "Instagram", "handle": "@yourname", "url": "https://instagram.com/yourname" },
-    { "network": "kick", "label": "Kick", "handle": "yourname", "url": "https://kick.com/yourname" },
-    { "network": "youtube", "label": "YouTube", "handle": "@yourname", "url": "https://www.youtube.com/@yourname" }
+    {
+      "network": "twitter",
+      "label": "Twitter",
+      "handle": "@yourname",
+      "url": "https://twitter.com/yourname"
+    },
+    {
+      "network": "tiktok",
+      "label": "TikTok",
+      "handle": "@yourname",
+      "url": "https://www.tiktok.com/@yourname"
+    },
+    {
+      "network": "instagram",
+      "label": "Instagram",
+      "handle": "@yourname",
+      "url": "https://instagram.com/yourname"
+    },
+    {
+      "network": "kick",
+      "label": "Kick",
+      "handle": "yourname",
+      "url": "https://kick.com/yourname"
+    },
+    {
+      "network": "youtube",
+      "label": "YouTube",
+      "handle": "@yourname",
+      "url": "https://www.youtube.com/@yourname"
+    }
   ],
   "twitter": {
     "handle": "yourname",
     "latestPostId": "",
-    "profileUrl": "https://twitter.com/yourname"
+    "profileUrl": "https://twitter.com/yourname",
+    "mode": "post",
+    "userId": "",
+    "feedUrl": "feed.json",
+    "maxPosts": 5
   },
   "latestTitle": "Latest from Twitter",
-  "latestNote": "EXAMPLE — paste a post ID into twitter.latestPostId.",
+  "latestNote": "EXAMPLE — paste a post ID into twitter.latestPostId, or set twitter.mode to \"recent\" for a list.",
+  "shopVideo": {
+    "enabled": true,
+    "title": "Shop",
+    "note": "EXAMPLE — a short muted video that loops. Visitors who prefer reduced motion see the poster.",
+    "src": "",
+    "poster": "assets/shop-poster.svg",
+    "alt": "EXAMPLE shop preview",
+    "caption": "Visit the shop",
+    "url": "https://example.com/shop"
+  },
   "linksTitle": "Links",
   "linksNote": "EXAMPLE — books, shops, and pages you want up front.",
   "links": [
@@ -93,8 +204,60 @@
       "text": "Another place you want people to land.",
       "url": "https://example.com/play",
       "action": "Open"
+    },
+    {
+      "variant": "spotlight",
+      "badge": "Featured",
+      "kicker": "Spotlight card",
+      "title": "EXAMPLE Drop",
+      "text": "A bigger, shinier card for one thing you want to push. Add \"variant\": \"spotlight\" to any links or games item.",
+      "meta": "Limited · 100 made",
+      "image": "assets/gallery/example-1.svg",
+      "imageAlt": "EXAMPLE artwork",
+      "url": "https://example.com/drop",
+      "action": "Take a look"
     }
   ],
+  "galleryTitle": "Gallery",
+  "galleryNote": "EXAMPLE — click an image to open it larger. Use arrow keys to flip through.",
+  "gallery": [
+    {
+      "src": "assets/gallery/example-1.svg",
+      "alt": "EXAMPLE image 1",
+      "caption": "EXAMPLE caption 1"
+    },
+    {
+      "src": "assets/gallery/example-2.svg",
+      "alt": "EXAMPLE image 2",
+      "caption": "EXAMPLE caption 2"
+    },
+    {
+      "src": "assets/gallery/example-3.svg",
+      "alt": "EXAMPLE image 3",
+      "caption": "EXAMPLE caption 3"
+    },
+    {
+      "src": "assets/gallery/example-4.svg",
+      "alt": "EXAMPLE image 4",
+      "caption": "EXAMPLE caption 4"
+    },
+    {
+      "src": "assets/gallery/example-5.svg",
+      "alt": "EXAMPLE image 5",
+      "caption": "EXAMPLE caption 5"
+    },
+    {
+      "src": "assets/gallery/example-6.svg",
+      "alt": "EXAMPLE image 6",
+      "caption": "EXAMPLE caption 6"
+    }
+  ],
+  "tagWall": {
+    "enabled": true,
+    "title": "Tag Wall",
+    "subtitle": "Grab a can. Leave your mark.",
+    "filename": "my-tag.png"
+  },
   "aboutTitle": "About",
   "about": "EXAMPLE bio. Say who you are, what you make, and where people can find you. Two or three sentences is plenty.",
   "spaces": {
@@ -103,6 +266,71 @@
     "statusUrl": "status.json",
     "fallbackUrl": "https://twitter.com/i/spaces",
     "previewTitle": "EXAMPLE live Space"
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "note": "EXAMPLE — phases for a project. Set status to done, now, next, or later, and tick items off with \"done\": true.",
+    "phases": [
+      {
+        "label": "Phase 1",
+        "title": "Launch the site",
+        "status": "done",
+        "items": [
+          {
+            "text": "Pick a name",
+            "done": true
+          },
+          {
+            "text": "Publish on GitHub Pages",
+            "done": true
+          }
+        ]
+      },
+      {
+        "label": "Phase 2",
+        "title": "Build the community",
+        "status": "now",
+        "items": [
+          {
+            "text": "Weekly Twitter Space",
+            "done": true
+          },
+          {
+            "text": "Open the Tag Wall",
+            "done": false
+          },
+          {
+            "text": "First collab",
+            "done": false
+          }
+        ]
+      },
+      {
+        "label": "Phase 3",
+        "title": "Something bigger",
+        "status": "next",
+        "items": [
+          "Say what is coming next"
+        ]
+      }
+    ]
+  },
+  "backToTop": {
+    "enabled": true,
+    "label": "Ride Starship to the top",
+    "shortLabel": "Top",
+    "durationMs": 5000,
+    "showAfterPx": 600
+  },
+  "effects": {
+    "glitchBurst": false,
+    "glitchEverySeconds": 9
+  },
+  "viewCounter": {
+    "enabled": false,
+    "url": "",
+    "field": "count",
+    "label": "VIEWS"
   },
   "footer": {
     "showTemplateCredit": true,

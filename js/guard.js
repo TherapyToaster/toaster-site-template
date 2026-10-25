@@ -75,7 +75,72 @@
     return 'https://twitter.com/i/spaces';
   }
 
+  /* Recent-posts feed (feed.json written by scripts/build-feed.js). Drops anything malformed. */
+  function feedPosts(data, max) {
+    var limit = max > 0 ? Math.min(max, 20) : 5;
+    if (!data || !Array.isArray(data.posts)) return [];
+    var out = [];
+    data.posts.forEach(function (post) {
+      if (out.length >= limit || !post) return;
+      var id = String(post.id || '').trim();
+      if (!/^\d{5,25}$/.test(id)) return;
+      var handle = String(post.handle || data.handle || '').replace(/^@/, '');
+      if (!/^[A-Za-z0-9_]{1,15}$/.test(handle)) handle = 'i';
+      out.push({
+        id: id,
+        text: String(post.text || '').slice(0, 600),
+        created: Date.parse(post.created_at || '') > 0 ? String(post.created_at) : '',
+        url: 'https://twitter.com/' + handle + '/status/' + id
+      });
+    });
+    return out;
+  }
+
+  /* Gallery entries need a safe image. Captions and alt text are plain strings. */
+  function galleryItems(items, base) {
+    if (!Array.isArray(items)) return [];
+    return items.slice(0, 60).map(function (item) {
+      if (!item) return null;
+      var src = safeUrl(item.src, base);
+      if (!src) return null;
+      return {
+        src: src,
+        full: safeUrl(item.full, base) || src,
+        alt: String(item.alt || item.caption || ''),
+        caption: String(item.caption || '')
+      };
+    }).filter(Boolean);
+  }
+
+  var PHASE_STATES = { done: 'Done', now: 'In progress', next: 'Up next', later: 'Later' };
+
+  function roadmapPhases(roadmap) {
+    var phases = roadmap && Array.isArray(roadmap.phases) ? roadmap.phases : [];
+    return phases.slice(0, 20).map(function (phase, index) {
+      if (!phase || !phase.title) return null;
+      var state = PHASE_STATES[phase.status] ? phase.status : 'later';
+      var items = Array.isArray(phase.items) ? phase.items.slice(0, 30).map(function (it) {
+        if (typeof it === 'string') return { text: it, done: false };
+        return it && it.text ? { text: String(it.text), done: it.done === true } : null;
+      }).filter(Boolean) : [];
+      var done = items.filter(function (it) { return it.done; }).length;
+      var pct = state === 'done' ? 100 : (items.length ? Math.round(done / items.length * 100) : 0);
+      return { label: String(phase.label || 'Phase ' + (index + 1)), title: String(phase.title), status: state, statusText: PHASE_STATES[state], items: items, percent: pct };
+    }).filter(Boolean);
+  }
+
+  /* Back-to-top ride length. Clamped so a typo cannot freeze scrolling. */
+  function rideDuration(value) {
+    var ms = Number(value);
+    if (!(ms > 0)) return 5000;
+    return Math.max(1500, Math.min(ms, 9000));
+  }
+
   return {
+    feedPosts: feedPosts,
+    galleryItems: galleryItems,
+    roadmapPhases: roadmapPhases,
+    rideDuration: rideDuration,
     LIVE_MAX_AGE_MS: LIVE_MAX_AGE_MS,
     safeUrl: safeUrl,
     isFresh: isFresh,

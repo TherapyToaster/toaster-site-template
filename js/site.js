@@ -5,6 +5,7 @@
   var Guard = window.SiteGuard;
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var pollTimer = 0;
+  var Extras = window.SiteExtras || null;
 
   var ICONS = {
     twitter: [
@@ -380,6 +381,9 @@
         cfg.latestNote ? el('p', { class: 'section-note', text: text(cfg.latestNote) }) : null
       )
     );
+    if (twitter.mode === 'recent' && Extras) {
+      return Extras.renderRecent(cfg, section);
+    }
     if (!id) {
       var profile = hrefFor(twitter.profileUrl || (handle ? 'https://twitter.com/' + handle : ''));
       var card = el('div', { class: 'tweet-placeholder' },
@@ -413,6 +417,7 @@
       var href = hrefFor(item && item.url);
       var heading = text(item && item.title);
       if (!heading) return null;
+      if (item.variant === 'spotlight' && Extras) return Extras.spotlightCard(item);
       var card = href ? el('a', { class: className, href: href }) : el('div', { class: className });
       if (href && isExternal(href)) newTab(card);
       if (className === 'game-card') card.appendChild(el('span', { class: 'game-tape', 'aria-hidden': 'true' }));
@@ -555,15 +560,23 @@
       )
     );
 
+    var X = Extras || {};
+    function extra(name) {
+      return typeof X[name] === 'function' ? X[name](cfg) : null;
+    }
     var main = el('main', { id: 'content', tabindex: '-1' },
       cfg.showExampleBanner ? el('p', { class: 'example-banner', text: 'EXAMPLE CONTENT — edit site.config.json. Set showExampleBanner to false when this site is yours.' }) : null,
+      extra('renderPaths'),
       cfg.tagline ? el('p', { class: 'welcome', text: text(cfg.tagline) }) : null,
       renderStats(cfg.stats),
       renderNotices(cfg),
       renderSocials(cfg.socials),
       cfg.twitter ? renderLatest(cfg) : null,
+      extra('renderShopVideo'),
       renderCards('links', text(cfg.linksTitle || 'Links'), text(cfg.linksNote || ''), cfg.links, 'link-card'),
       renderCards('games', text(cfg.gamesTitle || 'Games'), text(cfg.gamesNote || ''), cfg.games, 'game-card'),
+      extra('renderGallery'),
+      extra('renderTagWall'),
       text(cfg.about) ? el('section', { class: 'section', id: 'about', 'aria-labelledby': 'about-title' },
         el('div', { class: 'about-box' },
           el('h2', { id: 'about-title', text: text(cfg.aboutTitle || 'About') }),
@@ -590,6 +603,11 @@
 
     app.replaceChildren(bar, header, el('div', { class: 'rule', 'aria-hidden': 'true' }), main, footer);
     startPolling(cfg);
+    if (typeof X.afterRender === 'function') X.afterRender(cfg);
+  }
+
+  if (Extras) {
+    Extras.init({ el: el, text: text, hrefFor: hrefFor, newTab: newTab, isExternal: isExternal });
   }
 
   function load() {
