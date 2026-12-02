@@ -1,0 +1,51 @@
+
+  
+    <style>
+#ttpin-x{width:100vw;max-width:none;position:relative;left:50%;margin-left:-50vw;box-sizing:border-box;overflow-x:hidden;background:#000;z-index:2}
+#ttpin{width:auto;background:#000;color:#FFD400;font-family:'Courier New',monospace;padding:48px 20px;text-align:center;border:3px solid #FFD400;box-sizing:border-box;max-width:1200px;margin:0 auto}
+#ttpin h1{font-size:clamp(30px,6vw,64px);margin:0 0 8px;font-weight:900;letter-spacing:2px;text-transform:uppercase;text-shadow:3px 0 #ff2a2a,-3px 0 #00e5ff;color:#FFD400}
+#ttpin .sub{color:#fff;margin:0 0 28px;font-size:16px}
+#ttpin .sub b{color:#FFD400}
+#ttpin .btn{display:inline-block;background:#FFD400;color:#000!important;font-weight:900;padding:14px 26px;text-decoration:none!important;text-transform:uppercase;letter-spacing:1px;border:2px solid #FFD400;box-shadow:4px 4px 0 #ff2a2a,-4px -4px 0 #00e5ff;transition:background .2s,color .2s}
+#ttpin .btn:hover{background:#000;color:#FFD400!important}
+#ttpin h2{margin:44px 0 16px;font-size:clamp(20px,3.5vw,32px);text-transform:uppercase;border-bottom:3px solid #FFD400;padding-bottom:8px;text-shadow:2px 0 #ff2a2a,-2px 0 #00e5ff}
+#ttpin .grid{columns:5 200px;column-gap:14px;text-align:left}
+#ttpin .grid a{display:block;break-inside:avoid;margin:0 0 14px;border:2px solid #FFD400;background:#111;transition:box-shadow .2s,border-color .2s}
+#ttpin .grid a:hover{border-color:#00e5ff;box-shadow:4px 4px 0 #ff2a2a}
+#ttpin .grid img{width:100%;display:block;height:auto}
+#ttpin .note{color:#aaa;font-size:13px;margin-top:20px}
+#ttpin .wid{display:flex;justify-content:center;overflow:hidden}
+</style>
+<div id="ttpin-x"><div id="ttpin">
+<h1>Toasty's Pinterest Picks</h1>
+<p class="sub">Art &amp; inspo saved by <b>Therapy Toaster</b> &mdash; tap any pin to see it on Pinterest.</p>
+<a class="btn" href="https://www.pinterest.com/therapytoaster/" target="_blank" rel="noopener">Follow on Pinterest &rarr;</a>
+<h2>Latest Saves</h2>
+<div class="grid" id="ttpin-grid"><p class="note">Loading pins&hellip;</p></div>
+<h2>Art Board</h2>
+<div class="grid" id="ttpin-art"><p class="note">Loading&hellip;</p></div>
+<p class="note">Updates automatically from <a href="https://www.pinterest.com/therapytoaster/" style="color:#00e5ff" target="_blank" rel="noopener">pinterest.com/therapytoaster</a></p>
+</div>
+</div>
+<script>
+(function(){var o=document.getElementById('ttpin-x');if(!o)return;
+var a=o.parentNode;while(a&&a!==document.body){var c=getComputedStyle(a);if(c.overflow!=='visible'||c.overflowX!=='visible'||c.overflowY!=='visible')a.style.overflow='visible';if(a.tagName==='SECTION')break;a=a.parentNode;}
+function fit(){o.style.left='0';o.style.marginLeft='0';o.style.width='auto';var w=document.documentElement.clientWidth,l=o.getBoundingClientRect().left;o.style.width=w+'px';o.style.marginLeft=(-l)+'px';}
+fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,600);setTimeout(fit,2000);})();
+</script>
+<script>
+(function(){
+function load(id,url){var g=document.getElementById(id),cb='ttpinCb'+id.replace(/-/g,'')+Date.now();
+window[cb]=function(r){
+ try{var p=r.data.pins,h='';
+  p.forEach(function(x){var im=(x.images['564x']||x.images['237x']).url;
+   var t=(x.description||'Pin').replace(/[<>"&]/g,'');
+   h+='<a href="https://www.pinterest.com/pin/'+x.id+'/" target="_blank" rel="noopener" title="'+t+'"><img loading="lazy" src="'+im+'" alt="'+t+'"></a>';});
+  g.innerHTML=h||'<p class="note">No pins yet.</p>';
+ }catch(e){g.innerHTML='<p class="note">Couldn\'t load pins &mdash; <a style="color:#00e5ff" href="https://www.pinterest.com/therapytoaster/">view on Pinterest</a>.</p>';}
+};
+var s=document.createElement('script');s.src=url+'?callback='+cb;document.body.appendChild(s);}
+load('ttpin-grid','https://widgets.pinterest.com/v3/pidgets/users/therapytoaster/pins/');
+load('ttpin-art','https://widgets.pinterest.com/v3/pidgets/boards/therapytoaster/art/pins/');
+})();
+</script>

@@ -145,6 +145,25 @@ The checkers are [`scripts/check-spaces.js`](scripts/check-spaces.js) and [`scri
 node --test
 ```
 
+## The real site: therapytoaster.com on Squarespace
+
+This template is the free GitHub Pages version of the look. The actual [therapytoaster.com](https://www.therapytoaster.com) runs on Squarespace with a lot of custom code, and a snapshot of all of it lives in [`squarespace/`](squarespace/) (see [`squarespace/README.md`](squarespace/README.md) for the page-by-page map). It is reference material: the Pages template does not use it and the Pages workflow does not publish it.
+
+### What the live site has now (December 2026)
+
+- **Home:** live Twitter Spaces bar, Choose your path with an insert-coin gate, the latest Twitter post embed, a rolling 48-hour Twitter timeline, the Tag Wall paint canvas, the **Ride Starship to the Top** button, a Starship launch pad scene, merch strip, floating skulls, and a glitch-art teaser with a radio player. Two hourly and three-hourly routines keep the post and the art fresh.
+- **NFT wall v22:** 179 collections and 1,091 pieces, newest first, on Home, `/skullz`, `/mr-toastys-nft-wall`, and the standalone `/nft-wall` page with a share wrapper.
+- **Toasted Art:** 342 glitch pieces with a lightbox and a link to each original post, plus the Signal Rack of art accounts.
+- **Games and arcade:** Toaster Arcade, Skullz, Toaster Tanks, Stickdeath, Toasty Bros, with the source in the public `games` and `toasty-bros` repos.
+- **Music / Toaster Radio**, a shop with floating merch and a new-tees spot, food reviews, Insider Threat, My One of a Kind, an NFTs-to-tees collab page, Toaster Town, and legal pages (privacy, terms, shipping, cookies).
+- **Site-wide:** header and footer injection (fonts, share cards, header background, neon sign), custom CSS, and the `tt-pages` speed loader served from jsDelivr.
+- **Template features that came from the site:** path picker, Starship back-to-top, recent posts feed, Tag Wall, gallery, roadmap, spotlight cards, shop video, glitch burst, 404, view counter (all in the template above).
+
+### Changelog
+
+- **2026-12-02:** Added [`squarespace/`](squarespace/): the live custom code (pages, injection, CSS, loaders) and the helper and verify scripts. NFT wall v22 (1,091 pieces). Home main block v670. Toasted Art page code v103.
+- **Earlier:** the Pages template with the path picker, Starship back-to-top, recent posts feed, Tag Wall, gallery, roadmap, spotlight cards, shop video, glitch burst, 404 page, and view counter.
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 TherapyToaster.

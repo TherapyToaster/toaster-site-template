@@ -1,0 +1,89 @@
+
+  
+    <!-- TT ART ACCOUNTS option A Signal Rack v2: compact 8-card strip under the /toasted-art graffiti wall, above the gallery. Prefix ttac-. Hides the empty Squarespace host section after #ttac-root moves under the banner. -->
+<style>
+#ttac-root{box-sizing:border-box;width:100%;margin:0;padding:0;background:#000;color:#dee3de;font-family:Epilogue,system-ui,sans-serif;line-height:1.25;position:relative;z-index:2}
+#ttac-root *,#ttac-root *::before,#ttac-root *::after{box-sizing:border-box}
+#ttac-root .ttac-bar{width:100%;padding:14px 18px 16px;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),#000;
+  border-top:2px solid #FFD400;border-bottom:2px solid #FFD400;
+  box-shadow:-4px 0 0 rgba(0,229,255,.55),4px 0 0 rgba(176,0,0,.6)}
+#ttac-root .ttac-inner{width:100%;max-width:1400px;margin:0 auto}
+#ttac-root .ttac-kicker{display:block;margin:0 0 10px;color:#FFD400;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+#ttac-root .ttac-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#ttac-root .ttac-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:11px 12px 12px;background:#05070d;border:1px solid rgba(255,212,0,.5);color:#dee3de;text-decoration:none!important;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease,color .16s ease}
+#ttac-root .ttac-mark{display:flex;align-items:center;justify-content:center;width:28px;height:28px;color:#FFD400;margin-bottom:4px}
+#ttac-root .ttac-ico{width:26px;height:26px;display:block}
+#ttac-root .ttac-name{display:block;max-width:100%;color:#FFD400;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:16px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttac-root .ttac-label{display:block;max-width:100%;color:#dee3de;font-size:11px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttac-root .ttac-go{position:absolute;top:8px;right:8px;color:#FFD400;font-size:12px;opacity:.7}
+#ttac-root .ttac-card:hover,#ttac-root .ttac-card:focus-visible{transform:translateY(-2px);background:#FFD400;border-color:#FFD400;color:#05070d;box-shadow:-3px 0 0 rgba(0,229,255,.8),3px 0 0 rgba(176,0,0,.85);outline:none}
+#ttac-root .ttac-card:hover .ttac-name,#ttac-root .ttac-card:focus-visible .ttac-name,
+#ttac-root .ttac-card:hover .ttac-label,#ttac-root .ttac-card:focus-visible .ttac-label,
+#ttac-root .ttac-card:hover .ttac-mark,#ttac-root .ttac-card:focus-visible .ttac-mark,
+#ttac-root .ttac-card:hover .ttac-go,#ttac-root .ttac-card:focus-visible .ttac-go{color:#05070d;opacity:1}
+@media (max-width:1100px){#ttac-root .ttac-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+@media (max-width:600px){#ttac-root .ttac-bar{padding:12px 12px 14px}#ttac-root .ttac-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ttac-root .ttac-name{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#ttac-root .ttac-card{transition:none}}
+section.page-section:has(#ttac-src):not(:has(#ttac-root)):not(:has(#tt-gap)):not(:has(#tt-artban)){display:none!important}
+body:has(#ttac-src) section.page-section:has(#tt-gap)>.content-wrapper{padding-top:18px!important}
+</style>
+<span id="ttac-src" hidden></span>
+<div id="ttac-root" data-ttac="a">
+<div class="ttac-bar">
+<div class="ttac-inner">
+<span class="ttac-kicker">ART ACCOUNTS</span>
+
+<nav class="ttac-row" aria-label="Art accounts">
+<a class="ttac-card ttac-mallow" href="https://mallow.art/u/therapytoaster?tab=pinned" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="9" width="18" height="16" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/><path d="M16 5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="4.4" r="1.5" fill="currentColor"/></svg></span><span class="ttac-name">Mallow</span><span class="ttac-label">Pinned works</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-opensea" href="https://opensea.io/TherapyToaster/holdings" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14c3 0 4-4 7-4s4 4 7 4 4-4 7-4 3 4 3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 20c3 0 4-4 7-4s4 4 7 4 4-4 7-4 3 4 3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="ttac-name">OpenSea</span><span class="ttac-label">NFT holdings</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-transient" href="https://www.transient.xyz/@therapytoaster" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="7" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ttac-name">Transient</span><span class="ttac-label">Transient Labs</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-superrare" href="https://superrare.com/therapytoaster" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 19.2 12.4 28.5 16 19.2 19.6 16 28.5 12.8 19.6 3.5 16 12.8 12.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ttac-name">SuperRare</span><span class="ttac-label">1/1 gallery</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-objkt" href="https://objkt.com/@therapytoaster/created" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 27 11.5v9L16 27 5 20.5v-9L16 5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 27V14.5M16 14.5 5 8.2M16 14.5 27 8.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ttac-name">objkt</span><span class="ttac-label">Created works</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-drip" href="https://drip.haus/profile/TherapyToaster" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c0 0 8 10 8 16a8 8 0 1 1-16 0C8 14 16 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 22.5a3.5 3.5 0 0 0 3.4-2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ttac-name">Drip</span><span class="ttac-label">Drops & profile</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-manifold" href="https://manifold.xyz/@therapytoaster" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22 16 6l11 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 22h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 6v10.5L9 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ttac-name">Manifold</span><span class="ttac-label">Studio &amp; claims</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+<a class="ttac-card ttac-magiceden" href="https://magiceden.us/u/TherapyToaster" target="_blank" rel="noopener noreferrer"><span class="ttac-mark"><svg class="ttac-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v5M16 23v5M4 16h5M23 16h5M7.8 7.8l3.4 3.4M20.8 20.8l3.4 3.4M7.8 24.2l3.4-3.4M20.8 11.2l3.4-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ttac-name">Magic Eden</span><span class="ttac-label">On Magic Eden</span><span class="ttac-go" aria-hidden="true">↗</span></a>
+</nav>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var r=document.getElementById('ttac-root');
+  if(!r)return;
+  var hostSec=r.closest('section.page-section')||r.closest('.page-section');
+  var hostBlk=r.closest('.sqs-block');
+  function hideHost(){
+    var src=document.getElementById('ttac-src');
+    var sec=hostSec||(src&&(src.closest('section.page-section')||src.closest('.page-section')));
+    if(!sec)return;
+    if(sec.querySelector('#ttac-root, #tt-gap, #tt-artban'))return;
+    var blk=hostBlk||(src&&src.closest('.sqs-block'));
+    var blocks=sec.querySelectorAll('.sqs-block');
+    for(var i=0;i<blocks.length;i++){ if(blocks[i]!==blk) return; }
+    sec.style.setProperty('display','none','important');
+    sec.setAttribute('data-ttac-host-hidden','1');
+  }
+  function tightenGallery(){
+    var gap=document.getElementById('tt-gap');
+    var gal=gap&&(gap.closest('section.page-section')||gap.closest('.page-section'));
+    if(!gal)return;
+    gal.style.setProperty('padding-top','0px','important');
+    var wrap=gal.querySelector('.content-wrapper');
+    if(wrap) wrap.style.setProperty('padding-top','18px','important');
+  }
+  function go(){
+    var ban=document.getElementById('tt-artban');
+    if(ban&&ban.parentNode){
+      if(ban.nextSibling!==r) ban.parentNode.insertBefore(r,ban.nextSibling);
+      r.setAttribute('data-placed','1');
+      hideHost();
+      tightenGallery();
+      return true;
+    }
+    return false;
+  }
+  if(go())return;
+  var n=0, t=setInterval(function(){ if(go()||++n>40) clearInterval(t); },50);
+})();
+</script>

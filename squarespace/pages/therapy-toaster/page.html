@@ -1,0 +1,265 @@
+
+  
+    <div id="ttcy-root">
+<style>
+#ttcy-root{position:relative;min-height:100vh;background:#000 url("https://images.squarespace-cdn.com/content/6a9884b7f61a583fee1371eb/465f8b79-c19b-4f57-9f57-6ec7d9b03ed1/bg-earthrise.jpg") center center/cover fixed;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:70px 4vw 90px;box-sizing:border-box}
+#ttcy-root:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.45) 40%,rgba(0,0,0,.6));pointer-events:none}
+#ttcy-root *{box-sizing:border-box}
+.ttcy-wrap{position:relative;max-width:1300px;margin:0 auto}
+.ttcy-hd{text-align:center;margin-bottom:46px}
+.ttcy-title{font-size:clamp(42px,8vw,96px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin:0;color:#FFD400;text-shadow:-3px 0 rgba(255,40,60,.75),3px 0 rgba(0,240,255,.75),0 0 30px rgba(255,212,0,.35)}
+.ttcy-sub{margin:14px auto 0;max-width:720px;font-size:clamp(15px,2vw,20px);color:#eee}
+.ttcy-sub b{color:#FFD400}
+.ttcy-bar{width:160px;height:4px;margin:22px auto 0;background:linear-gradient(90deg,#ff2a3c,#FFD400,#00f0ff)}
+.ttcy-count{margin-top:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#FFD400}
+.ttcy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.ttcy-tile{display:flex;flex-direction:column;background:rgba(10,10,10,.9);border:2px solid #FFD400;border-radius:10px;overflow:hidden;text-decoration:none!important;color:#fff!important;transition:transform .25s,box-shadow .25s}
+.ttcy-tile:hover{transform:translateY(-4px);box-shadow:-4px 0 0 rgba(255,40,60,.7),4px 0 0 rgba(0,240,255,.7),0 10px 30px rgba(255,212,0,.3)}
+.ttcy-img{position:relative;aspect-ratio:1/1;background:#111;overflow:hidden}
+.ttcy-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ttcy-tile:hover .ttcy-img img{transform:scale(1.05)}
+.ttcy-n{position:absolute;top:8px;right:8px;background:#FFD400;color:#000;font-weight:800;font-size:12px;padding:3px 7px;border-radius:4px}
+.ttcy-meta{background:#0a0a0a;padding:10px 12px 14px;border-top:2px solid #FFD400}
+.ttcy-meta time{display:block;font-size:12px;font-weight:700;color:#FFD400;letter-spacing:.08em;text-transform:uppercase}
+.ttcy-meta p{margin:6px 0 0;font-size:14px;line-height:1.4;color:#ddd;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ttcy-tile:hover .ttcy-meta p{-webkit-line-clamp:12}
+.ttcy-ft{text-align:center;margin-top:44px}
+.ttcy-ft a{display:inline-block;background:#FFD400;color:#000!important;font-weight:800;padding:12px 26px;border-radius:30px;text-decoration:none!important}
+@media (max-width:520px){.ttcy-grid{grid-template-columns:repeat(2,1fr);gap:10px}.ttcy-meta p{font-size:12px}}
+</style>
+<div class="ttcy-wrap">
+<header class="ttcy-hd"><h1 class="ttcy-title">Therapy Toaster</h1>
+<p class="ttcy-sub">My <b>Cyberbeast</b>, the Therapy Toaster &mdash; every photo I&rsquo;ve posted since picking it up in Charlotte, NC on June 8, 2026. Stainless steel, yellow plates, and good vibes.</p>
+<div class="ttcy-bar"></div><div class="ttcy-count">103 posts</div></header>
+<section id="ttba-root" aria-label="Cybertruck then vs. now comparison">
+<style>
+#ttba-root{max-width:1100px;margin:0 auto 40px;padding:0 16px;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+#ttba-root *{box-sizing:border-box}
+.ttba-head{text-align:center;margin:0 0 18px}
+.ttba-title{display:inline-block;margin:0;font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;color:#FFD400;text-shadow:-2px 0 #ff2a55,2px 0 #00e5ff}
+.ttba-sub{margin:6px 0 0;color:#ddd;font-size:15px}
+.ttba-frame{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:3/4;overflow:hidden;border:3px solid #FFD400;border-radius:14px;background:#000;box-shadow:-4px 0 0 #ff2a55,4px 0 0 #00e5ff,0 10px 40px rgba(0,0,0,.6);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ttba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.ttba-before{clip-path:inset(0 calc(100% - var(--ttba-pos,50%)) 0 0)}
+.ttba-tag{position:absolute;top:12px;padding:6px 10px;background:#000;color:#FFD400;border:2px solid #FFD400;font-size:clamp(10px,1.6vw,13px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;pointer-events:none;white-space:nowrap}
+.ttba-tag-b{left:12px;box-shadow:-3px 0 0 #ff2a55}
+.ttba-tag-a{right:12px;box-shadow:3px 0 0 #00e5ff}
+.ttba-handle{position:absolute;top:0;bottom:0;left:var(--ttba-pos,50%);width:4px;margin-left:-2px;background:#FFD400;box-shadow:-2px 0 0 #ff2a55,2px 0 0 #00e5ff;outline:none}
+.ttba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;box-shadow:-3px 0 0 #ff2a55,3px 0 0 #00e5ff,0 2px 10px rgba(0,0,0,.6)}
+.ttba-handle:focus-visible .ttba-knob{outline:3px solid #fff;outline-offset:3px}
+.ttba-caps{display:flex;gap:12px;max-width:720px;margin:12px auto 0}
+.ttba-cap{flex:1;display:block;padding:10px 12px;background:rgba(0,0,0,.75);border-left:4px solid #FFD400;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;line-height:1.35}
+.ttba-cap b{display:block;color:#FFD400;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.ttba-cap:hover{background:#FFD400;color:#000}.ttba-cap:hover b{color:#000}
+.ttba-cap-a{text-align:right;border-left:0;border-right:4px solid #FFD400}
+@media(max-width:560px){.ttba-caps{flex-direction:column}.ttba-cap-a{text-align:left;border-right:0;border-left:4px solid #FFD400}}
+</style>
+<div class="ttba-head"><h2 class="ttba-title">Then vs. Now</h2><p class="ttba-sub">Drag the divider to compare the Cyberbeast on day two with today.</p></div>
+<div class="ttba-frame" style="--ttba-pos:50%">
+<img class="ttba-img ttba-after" src="https://pbs.twimg.com/media/HVBgw_LXgAAJv4n.jpg?name=large" alt="Cybertruck today, October 19, 2026, with American flag thin yellow line magnet">
+<img class="ttba-img ttba-before" src="https://pbs.twimg.com/media/HKdxoHnXIAA4kbl.jpg?name=large" alt="Brand-new Cybertruck in June 2026 at Vito's">
+<span class="ttba-tag ttba-tag-b">Pickup Week • Jun 2026</span>
+<span class="ttba-tag ttba-tag-a">Today • Oct 19, 2026</span>
+<div class="ttba-handle" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="ttba-knob">&#8596;</div></div>
+</div>
+<div class="ttba-caps">
+<a class="ttba-cap" href="https://x.com/TherapyToaster/status/2064743930059501933" target="_blank" rel="noopener"><b>Pickup Day • Jun 8, 2026 • Charlotte, NC</b>Photo from Jun 10, 2026: &ldquo;VITO&#39;S&rdquo; — view on Twitter</a>
+<a class="ttba-cap ttba-cap-a" href="https://x.com/TherapyToaster/status/2112294635091746928" target="_blank" rel="noopener"><b>Today • Oct 19, 2026</b>Thin yellow line flag magnet — view on Twitter</a>
+</div>
+<script>
+(function(){var r=document.getElementById('ttba-root');if(!r)return;var f=r.querySelector('.ttba-frame'),h=r.querySelector('.ttba-handle'),d=false;
+function set(p){p=Math.max(0,Math.min(100,p));f.style.setProperty('--ttba-pos',p+'%');h.setAttribute('aria-valuenow',Math.round(p));}
+function at(x){var b=f.getBoundingClientRect();set((x-b.left)/b.width*100);}
+f.addEventListener('pointerdown',function(e){d=true;try{f.setPointerCapture(e.pointerId)}catch(_){}at(e.clientX);h.focus({preventScroll:true});});
+f.addEventListener('pointermove',function(e){if(d)at(e.clientX);});
+['pointerup','pointercancel'].forEach(function(t){f.addEventListener(t,function(){d=false;});});
+h.addEventListener('keydown',function(e){var v=parseFloat(h.getAttribute('aria-valuenow')),s=e.shiftKey?10:2;
+if(e.key==='ArrowLeft'||e.key==='ArrowDown'){set(v-s);e.preventDefault();}else if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(v+s);e.preventDefault();}else if(e.key==='Home'){set(0);e.preventDefault();}else if(e.key==='End'){set(100);e.preventDefault();}});
+})();
+</script>
+</section>
+<div class="ttcy-grid">
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2112294635091746928" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HVBgw_LXgAAJv4n.jpg?name=small" alt="Got this cool American flag magnet with a thin yellow line for my @cybertruck. So @grok, what does that yellow line mean"></div><div class="ttcy-meta"><time>Oct 19, 2026</time><p>Got this cool American flag magnet with a thin yellow line for my @cybertruck. So @grok, what does that yellow line mean? I got it because yellow is my favorite color, @YellowBlankey can attest.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2108622937763004747" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HUNVYTWWUAE4Oaj.jpg?name=small" alt="Good Afternoon."></div><div class="ttcy-meta"><time>Oct 9, 2026</time><p>Good Afternoon.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2108210316349784193" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HUHeFq6XcAAYbc7.jpg?name=small" alt="How real owners of the @cybertruck dress.
+
+Real Stainless American Steel an manly man in Alien attire."></div><div class="ttcy-meta"><time>Oct 8, 2026</time><p>How real owners of the @cybertruck dress.
+
+Real Stainless American Steel an manly man in Alien attire.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2108157357809152169" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HUGt716XYAA58k8.jpg?name=small" alt="Typical @cybertruck owner.
+#cybertruckowner"></div><div class="ttcy-meta"><time>Oct 8, 2026</time><p>Typical @cybertruck owner.
+#cybertruckowner</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2108155404639170729" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HUGsJBTWYAEIodU.jpg?name=small" alt="Typical @cybertruck owner.
+#cybertruckowner"><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Oct 8, 2026</time><p>Typical @cybertruck owner.
+#cybertruckowner</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2106560510606938617" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HTwBm3vW0AA3aTw.jpg?name=small" alt="Maybe they don&#x27;t like those bright ass lightbars? 🤔😅🤣"><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Oct 4, 2026</time><p>Maybe they don&#x27;t like those bright ass lightbars? 🤔😅🤣</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2105826291979079983" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HTll2UaXkAAb_Hy.jpg?name=small" alt="I forget sometimes the truck has a frunk."></div><div class="ttcy-meta"><time>Oct 2, 2026</time><p>I forget sometimes the truck has a frunk.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2105768307982835837" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HTkxAeXWgAAqjBN.jpg?name=small" alt="Honest question, Does any of my followers actually own a @Tesla @Cybertruck?"></div><div class="ttcy-meta"><time>Oct 1, 2026</time><p>Honest question, Does any of my followers actually own a @Tesla @Cybertruck?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2104347474710212801" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HTQk1uaWcAAGDzM.jpg?name=small" alt="I love my family 😅 🫶 😘 @AshleySavvie 
+
+Also got around to installing a few new things for the Therapy Toaster.
+
+Gone is "></div><div class="ttcy-meta"><time>Sep 27, 2026</time><p>I love my family 😅 🫶 😘 @AshleySavvie 
+
+Also got around to installing a few new things for the Therapy Toaster.
+
+Gone is the Silverado license plate holder 🤣</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2101893416107827702" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSts0phW4AAAwkC.jpg?name=small" alt="Another Memory Lane Adventure Chevy Edition."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Sep 21, 2026</time><p>Another Memory Lane Adventure Chevy Edition.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2101773081744187868" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSr_dhVW8AA_3AS.jpg?name=small" alt="This one is for @JacobtheGamer_ 
+
+The toaster is outside and requires its cover per USMC policy."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Sep 20, 2026</time><p>This one is for @JacobtheGamer_ 
+
+The toaster is outside and requires its cover per USMC policy.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2101390421444178147" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSmjcI3X0AAnwCX.jpg?name=small" alt="Most photogenic thing since sliced bread."></div><div class="ttcy-meta"><time>Sep 19, 2026</time><p>Most photogenic thing since sliced bread.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2100898314069610536" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSfj1eZW4AA5SX8.jpg?name=small" alt="Another stroll down memory lane."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Sep 18, 2026</time><p>Another stroll down memory lane.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2100293014228705723" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSW87EaX0AAYVXG.jpg?name=small" alt="Just got my 📐👑👕, get yours here 👇
+
+If you buy a shirt you can get added to the Super Glitch Wall like myself."></div><div class="ttcy-meta"><time>Sep 16, 2026</time><p>Just got my 📐👑👕, get yours here 👇
+
+If you buy a shirt you can get added to the Super Glitch Wall like myself.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2100292938181779867" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HSW87EaX0AAYVXG.jpg?name=small" alt="Just got my 📐👑👕, get yours here 👇
+
+If you buy a shirt you can get added to the Super Glitch Wall like myself."></div><div class="ttcy-meta"><time>Sep 16, 2026</time><p>Just got my 📐👑👕, get yours here 👇
+
+If you buy a shirt you can get added to the Super Glitch Wall like myself.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2097818240948822064" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HRzykhuXgAc5NXN.jpg?name=small" alt="🌌🌠📐"></div><div class="ttcy-meta"><time>Sep 9, 2026</time><p>🌌🌠📐</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2096500934679363947" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HRhEY33WkAcbFZI.jpg?name=small" alt="I do need to wash this dirty toaster today."></div><div class="ttcy-meta"><time>Sep 6, 2026</time><p>I do need to wash this dirty toaster today.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2090941903592149295" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HQSEFAyXIAA3DIo.jpg?name=small" alt="That is the one thing I do like about the @cybertruck, it be looking different all the time depending on where you are l"><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Aug 21, 2026</time><p>That is the one thing I do like about the @cybertruck, it be looking different all the time depending on where you are looking at it from. 
+
+Pictures don&#x27;t do this Toaster justice. Dont get catfished into buying a @ChevyTrucks because they look bland in photos and in real life.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2090484926466474045" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HQLk5qYXoAAyHFX.jpg?name=small" alt="Getting real tired of seeing people use my propery as their meme. 
+
+Please stay off my property and that means taking pi"></div><div class="ttcy-meta"><time>Aug 20, 2026</time><p>Getting real tired of seeing people use my propery as their meme. 
+
+Please stay off my property and that means taking pictures.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2089088504189886517" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HP3u3QhW4AAD7r_.jpg?name=small" alt="Beauty and the Beast"></div><div class="ttcy-meta"><time>Aug 16, 2026</time><p>Beauty and the Beast</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2089061213544001556" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HP3WGIuXoAAKdRE.jpg?name=small" alt="The Toaster is kinda sharp."></div><div class="ttcy-meta"><time>Aug 16, 2026</time><p>The Toaster is kinda sharp.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2088266883011137662" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPsDpbrXMAAPN8K.jpg?name=small" alt="@gork @28delayslater @grok it needs to be this photo with my therapy toaster."></div><div class="ttcy-meta"><time>Aug 14, 2026</time><p>@gork @28delayslater @grok it needs to be this photo with my therapy toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2087238714766311435" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPdchzVW8AAUBJv.jpg?name=small" alt="@DerekEsquire @B_doong2daddy @cybertruck @teslasi outside vs inside."></div><div class="ttcy-meta"><time>Aug 11, 2026</time><p>@DerekEsquire @B_doong2daddy @cybertruck @teslasi outside vs inside.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2087233617088974851" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPdX6S-W4AAKlI3.jpg?name=small" alt="@niccruzpatane @Tesla I agree @teslasi in my @cybertruck is amazing."></div><div class="ttcy-meta"><time>Aug 11, 2026</time><p>@niccruzpatane @Tesla I agree @teslasi in my @cybertruck is amazing.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2087208461930992049" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPdA9rdWQAAJPDR.jpg?name=small" alt="@B_doong2daddy Man its wild to me that people own the @cybertruck and dont tint that fucker. 
+
+You cant even see in mine"></div><div class="ttcy-meta"><time>Aug 11, 2026</time><p>@B_doong2daddy Man its wild to me that people own the @cybertruck and dont tint that fucker. 
+
+You cant even see in mine and I can barely see out but who cares, @teslasi does the driving.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2086730367478702232" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPWOLpCXMAAPyvJ.jpg?name=small" alt="@cybertruck the #1 @america made truck.
+
+Here is my cyberbeast named Therapy Toaster."></div><div class="ttcy-meta"><time>Aug 10, 2026</time><p>@cybertruck the #1 @america made truck.
+
+Here is my cyberbeast named Therapy Toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2086214552283402263" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPO5AHxXcAEGXdn.jpg?name=small" alt="When you take the family out but make the wife and kids ride in the Model Y while you drive the toaster alone since that"></div><div class="ttcy-meta"><time>Aug 8, 2026</time><p>When you take the family out but make the wife and kids ride in the Model Y while you drive the toaster alone since that&#x27;s apparently how it&#x27;s supposed to be driven.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2085793326100345139" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HPI59tHXwAAPhMe.jpg?name=small" alt="I love coming out of my house and seeing the best American made @cybertruck sitting in my driveway waiting to drive me a"></div><div class="ttcy-meta"><time>Aug 7, 2026</time><p>I love coming out of my house and seeing the best American made @cybertruck sitting in my driveway waiting to drive me anywhere I want thanks to @teslasi 
+
+Tagging @grok @gork @boardyai because why not.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2082980594674221393" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HOg7yh0WcAA1RDl.jpg?name=small" alt="Best driveway in the lower 48. 
+
+Thanks @Tesla @cybertruck"></div><div class="ttcy-meta"><time>Jul 31, 2026</time><p>Best driveway in the lower 48. 
+
+Thanks @Tesla @cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2079002143487398383" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HNoZbIbWcAAsFb0.jpg?name=small" alt="The true square body American truck.
+
+@cybertruck"></div><div class="ttcy-meta"><time>Jul 20, 2026</time><p>The true square body American truck.
+
+@cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2077154172432953796" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HNOItdRW0AA5lJL.jpg?name=small" alt="Thanks @Jones1 for the recommendation, I keep buying basically everything you recommend lmfao."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jul 14, 2026</time><p>Thanks @Jones1 for the recommendation, I keep buying basically everything you recommend lmfao.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2077070636040474648" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HNM8uxDWcAAa7sL.jpg?name=small" alt="The toaster in its natural habitat."></div><div class="ttcy-meta"><time>Jul 14, 2026</time><p>The toaster in its natural habitat.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2076503822801764492" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HNE5OM5WIAA-p97.jpg?name=small" alt="Idk, I like mine."></div><div class="ttcy-meta"><time>Jul 13, 2026</time><p>Idk, I like mine.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2075970723370148304" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HM9UXxfW0AACXqR.jpg?name=small" alt="Recharging"></div><div class="ttcy-meta"><time>Jul 11, 2026</time><p>Recharging</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2075714480357708155" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HM5rT1lXAAAFsxn.jpg?name=small" alt="Nothing fragile about the @cybertruck"></div><div class="ttcy-meta"><time>Jul 10, 2026</time><p>Nothing fragile about the @cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2075314493974847636" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMz_iNbXgAAtbJ2.jpg?name=small" alt="@mrtimer2022 I&#x27;m an introvert and I love my toaster."></div><div class="ttcy-meta"><time>Jul 9, 2026</time><p>@mrtimer2022 I&#x27;m an introvert and I love my toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2075314298688090160" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMz_WzAWwAEpC6a.jpg?name=small" alt="My day so far, it&#x27;s hot and I&#x27;m building fires."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jul 9, 2026</time><p>My day so far, it&#x27;s hot and I&#x27;m building fires.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2074652514046128368" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMqld2fWwAAOcQG.jpg?name=small" alt="American made 🦾"></div><div class="ttcy-meta"><time>Jul 8, 2026</time><p>American made 🦾</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2074628323032830078" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMqPdh3XsAESChU.jpg?name=small" alt="I have a bunny living under the toaster."></div><div class="ttcy-meta"><time>Jul 7, 2026</time><p>I have a bunny living under the toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073792599995900163" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMeXSuHW0AEz5M1.jpg?name=small" alt="Show me a sexier ass."></div><div class="ttcy-meta"><time>Jul 5, 2026</time><p>Show me a sexier ass.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073792504311197768" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMeXSuHW0AEz5M1.jpg?name=small" alt="Show me a secret ass."></div><div class="ttcy-meta"><time>Jul 5, 2026</time><p>Show me a secret ass.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073608921445441691" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMbwUfOW4AAcHFO.jpg?name=small" alt="@RealKeatonHobby Just sitting here looking at the toaster."></div><div class="ttcy-meta"><time>Jul 5, 2026</time><p>@RealKeatonHobby Just sitting here looking at the toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073491516815708516" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMaFi_JXEAETbsQ.jpg?name=small" alt="@mr_casquetteX About to light up my new grill"></div><div class="ttcy-meta"><time>Jul 4, 2026</time><p>@mr_casquetteX About to light up my new grill</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073394928223244446" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMYtsl6W4AAC2Sl.jpg?name=small" alt="Man I do love this thing.
+
+To anyone that doesn&#x27;t like it, go test drive one.
+
+I&#x27;ll see you on the road soon.😎"></div><div class="ttcy-meta"><time>Jul 4, 2026</time><p>Man I do love this thing.
+
+To anyone that doesn&#x27;t like it, go test drive one.
+
+I&#x27;ll see you on the road soon.😎</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073194480383992163" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMV3ZJzXkAAF_XQ.jpg?name=small" alt="@MargoinWNC Just sitting here listening and looking at my toaster"></div><div class="ttcy-meta"><time>Jul 3, 2026</time><p>@MargoinWNC Just sitting here listening and looking at my toaster</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073190719292879242" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMVz-PLWEAEZ6Em.jpg?name=small" alt="Happy pre 4th"></div><div class="ttcy-meta"><time>Jul 3, 2026</time><p>Happy pre 4th</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2073128286968848815" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMU7MLzWIAAjGZN.jpg?name=small" alt="Got some of those roof things."></div><div class="ttcy-meta"><time>Jul 3, 2026</time><p>Got some of those roof things.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2072863256209699265" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMRKIb6WcAIHEpH.jpg?name=small" alt="At a new spot in this town"></div><div class="ttcy-meta"><time>Jul 3, 2026</time><p>At a new spot in this town</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2072400054988505599" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMKkCefWkAAQJS9.jpg?name=small" alt="Does the yellow things help or hurt my toasters look?"></div><div class="ttcy-meta"><time>Jul 1, 2026</time><p>Does the yellow things help or hurt my toasters look?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2072146373235880279" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMG-GrQWYAAb8t0.jpg?name=small" alt="@RahillRuns @cybertruck @CyberTrailRnner The fact you can see in is crazy. 
+
+Can you see my yellow question mark square "></div><div class="ttcy-meta"><time>Jul 1, 2026</time><p>@RahillRuns @cybertruck @CyberTrailRnner The fact you can see in is crazy. 
+
+Can you see my yellow question mark square at the front of the driver window?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071939629972959410" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMECGVFW0AEXIE8.jpg?name=small" alt="It&#x27;s good to be back home."></div><div class="ttcy-meta"><time>Jun 30, 2026</time><p>It&#x27;s good to be back home.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071673200518328801" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HMAPww3XYAArTRz.jpg?name=small" alt="I should have got that bread"></div><div class="ttcy-meta"><time>Jun 29, 2026</time><p>I should have got that bread</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071567417134743975" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL-vlDLW0AA8mOy.jpg?name=small" alt="The shit isn&#x27;t easy to put on, glad they gave me 2. I&#x27;ll redo it when I have more time."></div><div class="ttcy-meta"><time>Jun 29, 2026</time><p>The shit isn&#x27;t easy to put on, glad they gave me 2. I&#x27;ll redo it when I have more time.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071346064527962479" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL7mODVW0AAfKpW.jpg?name=small" alt="Current garage vibes"></div><div class="ttcy-meta"><time>Jun 28, 2026</time><p>Current garage vibes</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071219546053116283" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL5zLyKWwAAJcu_.jpg?name=small" alt="Front lip installed"></div><div class="ttcy-meta"><time>Jun 28, 2026</time><p>Front lip installed</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2071212320189992988" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL5snoZXAAAtolG.jpg?name=small" alt="Even better morning."></div><div class="ttcy-meta"><time>Jun 28, 2026</time><p>Even better morning.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070856273835299300" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL0ozIWWgAASMFh.jpg?name=small" alt="About to install this front thing.
+
+Got my yoga mat ready."></div><div class="ttcy-meta"><time>Jun 27, 2026</time><p>About to install this front thing.
+
+Got my yoga mat ready.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070850099211595928" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL0jJVlXAAAAGsF.jpg?name=small" alt="Toaster, Me and our Arch Nemesis @ChevyTrucks"></div><div class="ttcy-meta"><time>Jun 27, 2026</time><p>Toaster, Me and our Arch Nemesis @ChevyTrucks</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070826771226792096" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HL0N9ZFWMAAXi8V.jpg?name=small" alt="Good morning 🌞"></div><div class="ttcy-meta"><time>Jun 27, 2026</time><p>Good morning 🌞</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070780588047364225" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLzj9vFXEAAk1z_.jpg?name=small" alt="Getting that full tank @cybertruck"></div><div class="ttcy-meta"><time>Jun 27, 2026</time><p>Getting that full tank @cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070680520460259758" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLyI9AKW8AAM5wd.jpg?name=small" alt="Current view from the garage 😅"></div><div class="ttcy-meta"><time>Jun 27, 2026</time><p>Current view from the garage 😅</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070631218647846949" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLxcHVBWIAAkOwS.jpg?name=small" alt="@AlienSlimePet Just sitting here looking at the toaster listing to whatever this is lmfao 😅"></div><div class="ttcy-meta"><time>Jun 26, 2026</time><p>@AlienSlimePet Just sitting here looking at the toaster listing to whatever this is lmfao 😅</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070489336487833696" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLvbD7VWIAA2XaJ.jpg?name=small" alt="Is this too much toaster?"></div><div class="ttcy-meta"><time>Jun 26, 2026</time><p>Is this too much toaster?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070460493106454556" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLvA1kHW4AAt8Q9.jpg?name=small" alt="Good morning"></div><div class="ttcy-meta"><time>Jun 26, 2026</time><p>Good morning</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070254631284846714" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLsFnCCWsAAo7NF.jpg?name=small" alt="@Chansoo @elonmusk @cybertruck @Tesla @tesla_na @teslaeurope @Tesla_Asia @TeslaAUNZ It really is"></div><div class="ttcy-meta"><time>Jun 25, 2026</time><p>@Chansoo @elonmusk @cybertruck @Tesla @tesla_na @teslaeurope @Tesla_Asia @TeslaAUNZ It really is</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070250701733708100" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLsB_lXXMAAQ6TK.jpg?name=small" alt="She looking even cleaner."></div><div class="ttcy-meta"><time>Jun 25, 2026</time><p>She looking even cleaner.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2070221890170351845" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLrnz2xWgAAkuW3.jpg?name=small" alt="New vanity plate dropped."></div><div class="ttcy-meta"><time>Jun 25, 2026</time><p>New vanity plate dropped.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069738442502627464" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLkwH1ZWAAA_l-J.jpg?name=small" alt="Thoughts on my magnet?"></div><div class="ttcy-meta"><time>Jun 24, 2026</time><p>Thoughts on my magnet?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069737410095665582" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLkvLtiW0AAupuq.jpg?name=small" alt="A few more pictures from just a few minutes ago."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jun 24, 2026</time><p>A few more pictures from just a few minutes ago.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069724141918232674" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLkjHjkXcAAW--q.jpg?name=small" alt="The toaster a little smokey this morning."></div><div class="ttcy-meta"><time>Jun 24, 2026</time><p>The toaster a little smokey this morning.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069722758464917700" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLkh3dpXIAAE7YE.jpg?name=small" alt="Good morning to everyone"></div><div class="ttcy-meta"><time>Jun 24, 2026</time><p>Good morning to everyone</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069449361746956687" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLgpN4pa0AA4AFo.jpg?name=small" alt="New plate holder aquired!"></div><div class="ttcy-meta"><time>Jun 23, 2026</time><p>New plate holder aquired!</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069436047759405487" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLgdGbkXwAAtLhU.jpg?name=small" alt="The Silverado Therapy Toaster looking clean under the palms."></div><div class="ttcy-meta"><time>Jun 23, 2026</time><p>The Silverado Therapy Toaster looking clean under the palms.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069164523135611311" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLcmKoRXgAEH_qp.jpg?name=small" alt="Cybertruck"></div><div class="ttcy-meta"><time>Jun 22, 2026</time><p>Cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2069040797962354787" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLa1oVrWMAAWdh9.jpg?name=small" alt="Got a used fanny pack at a cool consignment store yesterday."></div><div class="ttcy-meta"><time>Jun 22, 2026</time><p>Got a used fanny pack at a cool consignment store yesterday.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068707806211956752" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLWGx3mXYAIT7YC.jpg?name=small" alt="This license plate looks better in my opinion."></div><div class="ttcy-meta"><time>Jun 21, 2026</time><p>This license plate looks better in my opinion.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068707607074701714" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLWGl9OW0AAvnGI.jpg?name=small" alt="This license plate looks better in my opinion."></div><div class="ttcy-meta"><time>Jun 21, 2026</time><p>This license plate looks better in my opinion.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068706899688644685" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLWF9BIXYAAGiMl.jpg?name=small" alt="@DOOMS_hver was right, this one looks better."></div><div class="ttcy-meta"><time>Jun 21, 2026</time><p>@DOOMS_hver was right, this one looks better.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068679100563067389" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLVsrEfXIAASMCV.jpg?name=small" alt="There is something about this place I like, I can&#x27;t put my finger on it."></div><div class="ttcy-meta"><time>Jun 21, 2026</time><p>There is something about this place I like, I can&#x27;t put my finger on it.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068321577901371738" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLQngNsXwAAz1YE.jpg?name=small" alt="Decided to actually put the spoiler on the toaster."></div><div class="ttcy-meta"><time>Jun 20, 2026</time><p>Decided to actually put the spoiler on the toaster.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2068030369656389988" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLMenZZXMAEeX6U.jpg?name=small" alt="That @ChevyTrucks license plate holder on my @cybertruck looks clean as hell."></div><div class="ttcy-meta"><time>Jun 19, 2026</time><p>That @ChevyTrucks license plate holder on my @cybertruck looks clean as hell.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067930622346002605" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLLD7-eWQAAQYVA.jpg?name=small" alt="The Silverado looks good"></div><div class="ttcy-meta"><time>Jun 19, 2026</time><p>The Silverado looks good</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067650745516675544" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLHFX0iXwAA64mY.jpg?name=small" alt="Finally, a @chevrolet @ChevyTrucks that gives the @cybertruck a run for its money."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jun 18, 2026</time><p>Finally, a @chevrolet @ChevyTrucks that gives the @cybertruck a run for its money.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067647267473875214" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLHCNqPWYAAjL1h.jpg?name=small" alt="I think this looks better, I have something funnier for the front anyway.
+
+More to follow..."></div><div class="ttcy-meta"><time>Jun 18, 2026</time><p>I think this looks better, I have something funnier for the front anyway.
+
+More to follow...</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067599680263815303" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLGWvMmWsAAc2ak.jpg?name=small" alt="Using my @cybertruck as a actual truck."><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jun 18, 2026</time><p>Using my @cybertruck as a actual truck.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067363352708624740" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLDAAYAWIAEIZL5.jpg?name=small" alt="That @chevrolet bowtie looking glorious on my @cybertruck cyberbeast. 😆😂🤣"></div><div class="ttcy-meta"><time>Jun 17, 2026</time><p>That @chevrolet bowtie looking glorious on my @cybertruck cyberbeast. 😆😂🤣</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2067298885345628469" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HLCFWc_WsAExaBc.jpg?name=small" alt="This was great, gives other places that sells burritos a run for their money"></div><div class="ttcy-meta"><time>Jun 17, 2026</time><p>This was great, gives other places that sells burritos a run for their money</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066780325913440344" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HK6tv1hXIAAjXx-.jpg?name=small" alt="Cybertruck"></div><div class="ttcy-meta"><time>Jun 16, 2026</time><p>Cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066778994461004143" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HK6siQTXIAAlNHs.jpg?name=small" alt="It was good"></div><div class="ttcy-meta"><time>Jun 16, 2026</time><p>It was good</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066648360916775417" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HK41uXRWYAAP9Up.jpg?name=small" alt="My freshly tinted toaster meets another."></div><div class="ttcy-meta"><time>Jun 15, 2026</time><p>My freshly tinted toaster meets another.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066543618735939858" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HK3WdUxXgAA1weC.jpg?name=small" alt="The truck butter is legit"></div><div class="ttcy-meta"><time>Jun 15, 2026</time><p>The truck butter is legit</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066281417248522546" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKzn_wBWYAAsbBI.jpg?name=small" alt="Anyone ever seen this ? Also what is this?"></div><div class="ttcy-meta"><time>Jun 14, 2026</time><p>Anyone ever seen this ? Also what is this?</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2066171981339189359" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKyEc5ZXcAAXhRu.jpg?name=small" alt="I really miss having to use this type of stuff now that I own a toaster.
+
+Now all I have to buy is fluid every week sinc"></div><div class="ttcy-meta"><time>Jun 14, 2026</time><p>I really miss having to use this type of stuff now that I own a toaster.
+
+Now all I have to buy is fluid every week since that wiper blade eats this fluid 🤣</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2065807058528539023" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKs4jKQWUAEGCAm.jpg?name=small" alt="@cybertruck vs @ChevyTrucks"><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jun 13, 2026</time><p>@cybertruck vs @ChevyTrucks</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2065502511859994805" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKojj99WgAAKYTg.jpg?name=small" alt="One of those days, happy birthday buddy."></div><div class="ttcy-meta"><time>Jun 12, 2026</time><p>One of those days, happy birthday buddy.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2065234030124016099" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKkvXztXMAAr-ne.jpg?name=small" alt="I don&#x27;t know what rear end light I like better the @cybertruck or @Tesla Model Y"></div><div class="ttcy-meta"><time>Jun 12, 2026</time><p>I don&#x27;t know what rear end light I like better the @cybertruck or @Tesla Model Y</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2065231203284783512" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKks02PWIAEPHfi.jpg?name=small" alt="@cybertruck"></div><div class="ttcy-meta"><time>Jun 12, 2026</time><p>@cybertruck</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064796486693691592" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKehb_bXgAA84sG.jpg?name=small" alt="Such a beautiful day and a even better view."></div><div class="ttcy-meta"><time>Jun 10, 2026</time><p>Such a beautiful day and a even better view.</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064788444455326152" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKeaIUFWMAApLoQ.jpg?name=small" alt="Lmfao 😂, I forgot I did this"></div><div class="ttcy-meta"><time>Jun 10, 2026</time><p>Lmfao 😂, I forgot I did this</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064780802572054935" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKeTMVUW4AMYRUB.jpg?name=small" alt="At one of my new favorite places in my new toaster"></div><div class="ttcy-meta"><time>Jun 10, 2026</time><p>At one of my new favorite places in my new toaster</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064743930059501933" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKdxoHnXIAA4kbl.jpg?name=small" alt="VITO&#x27;S"></div><div class="ttcy-meta"><time>Jun 10, 2026</time><p>VITO&#x27;S</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064487602879680774" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKaIhAvWEAAJLcz.jpg?name=small" alt="The bullet is back home"><span class="ttcy-n">+1</span></div><div class="ttcy-meta"><time>Jun 9, 2026</time><p>The bullet is back home</p></div></a>
+<a class="ttcy-tile" href="https://x.com/TherapyToaster/status/2064304226616893923" target="_blank" rel="noopener"><div class="ttcy-img"><img loading="lazy" src="https://pbs.twimg.com/media/HKXhuxNWEAAKMAw.jpg?name=small" alt="Good workout and tight parking. My mother in-law needs to come get this van with that sweet tint from @TintWorld"></div><div class="ttcy-meta"><time>Jun 9, 2026</time><p>Good workout and tight parking. My mother in-law needs to come get this van with that sweet tint from @TintWorld</p></div></a>
+</div>
+<div class="ttcy-ft"><a href="https://x.com/TherapyToaster" target="_blank" rel="noopener">Follow @TherapyToaster on Twitter</a></div>
+</div>
+</div>
+<script>(function(){var r=document.getElementById('ttcy-root');if(!r)return;function f(){r.style.marginLeft='0';r.style.width='';var L=r.getBoundingClientRect().left;r.style.width=document.documentElement.clientWidth+'px';r.style.maxWidth='none';r.style.marginLeft=(-L)+'px';}f();addEventListener('resize',f);addEventListener('load',f);})();</script>
