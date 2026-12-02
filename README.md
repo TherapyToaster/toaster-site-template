@@ -152,9 +152,9 @@ This template is the free GitHub Pages version of the look. The actual [therapyt
 ### What the live site has now (December 2026)
 
 - **Home:** live Twitter Spaces bar, Choose your path with an insert-coin gate, the latest Twitter post embed, a rolling 48-hour Twitter timeline, the Tag Wall paint canvas, the **Ride Starship to the Top** button, a Starship launch pad scene, merch strip, floating skulls, and a glitch-art teaser with a radio player. Two hourly and three-hourly routines keep the post and the art fresh.
-- **NFT wall v22:** 179 collections and 1,091 pieces, newest first, on Home, `/skullz`, `/mr-toastys-nft-wall`, and the standalone `/nft-wall` page with a share wrapper.
+- **NFT wall v22:** 179 collections and 1,091 pieces, newest first, on Home, the Skulls game page, `/mr-toastys-nft-wall`, and the standalone `/nft-wall` page with a share wrapper.
 - **Toasted Art:** 342 glitch pieces with a lightbox and a link to each original post, plus the Signal Rack of art accounts.
-- **Games and arcade:** Toaster Arcade, Skullz, Toaster Tanks, Stickdeath, Toasty Bros, with the source in the public `games` and `toasty-bros` repos.
+- **Games and arcade:** Toaster Arcade, a skull-bash story game, Toaster Tanks, Stickdeath, Toasty Bros, with the source in the public `games` and `toasty-bros` repos.
 - **Music / Toaster Radio**, a shop with floating merch and a new-tees spot, food reviews, Insider Threat, My One of a Kind, an NFTs-to-tees collab page, Toaster Town, and legal pages (privacy, terms, shipping, cookies).
 - **Site-wide:** header and footer injection (fonts, share cards, header background, neon sign), custom CSS, and the `tt-pages` speed loader served from jsDelivr.
 - **Template features that came from the site:** path picker, Starship back-to-top, recent posts feed, Tag Wall, gallery, roadmap, spotlight cards, shop video, glitch burst, 404, view counter (all in the template above).
